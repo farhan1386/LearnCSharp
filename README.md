@@ -112,64 +112,80 @@ Store a reference (memory address) pointing to the data instead of the actual va
   * `02_Operators/NullCoalescingOperator.cs`
   * `02_Operators/TernaryOperator.cs`
 
-* **Operators:** Special symbols that take one or more operands to perform calculation profiles and output a structural result.
+* **Operators:** Special symbols that take one or more operands to perform mathematical, relational, logical, bitwise, or assignment operations and produce a result.
 
-### 1. Arithmetic Operators
+### 1. Arithmetic Operators (`ArithmeticOperators.cs`)
 Perform basic mathematical operations on numeric values:
 * **`+` (Addition):** Computes the sum of two numerical values. When applied to `string` parameters, it acts as a concatenation operator.
-* **`-` (Subtraction):** Subtracts the second operand from the left operand.
+* **`-` (Subtraction):** Subtracts the right operand from the left operand.
 * **`*` (Multiplication):** Multiplies two numerical values together.
-* **`/` (Division):** Divides the first numerical value by the second value. *Note: Integer division truncates the remainder; floating-point division preserves decimal accuracy.*
+* **`/` (Division):** Divides the left operand by the right operand. *Note: Integer division truncates the decimal remainder (e.g., `7 / 2` yields `3`); floating-point division preserves decimal accuracy (`7.0 / 2` yields `3.5`).*
 * **`%` (Modulus):** Performs division between two values and returns exclusively the remaining integer balance (remainder).
 
-### 2. Relational Operators (Return `bool`)
-Compare two values and return either `true` or `false`:
-* **`==` (Equal to):** Evaluates if the value on the left is structurally identical to the value on the right.
-* **`!=` (Not equal to):** Evaluates if two values are unequal or distinct from one another.
-* **`<` (Less than):** Checks if the left parameter value is strictly smaller than the right parameter value.
-* **`<=` (Less than or equal to):** Verifies if the left parameter value is either smaller than or completely equal to the right value.
-* **`>` (Greater than):** Checks if the left parameter value is strictly larger than the right parameter value.
-* **`>=` (Greater than or equal to):** Verifies if the left parameter value is either larger than or completely equal to the right value.
+### 2. Relational Operators (`RelationalOperators.cs`)
+Compare two values and return a `bool` (`true` or `false`):
+* **`==` (Equal to):** Evaluates whether the left value is identical to the right value.
+* **`!=` (Not equal to):** Evaluates whether two values are distinct from one another.
+* **`<` (Less than):** Checks whether the left value is strictly smaller than the right value.
+* **`<=` (Less than or equal to):** Verifies whether the left value is smaller than or equal to the right value.
+* **`>` (Greater than):** Checks whether the left value is strictly larger than the right value.
+* **`>=` (Greater than or equal to):** Verifies whether the left value is larger than or equal to the right value.
 
-### 3. Assignment Operators
-Store values into variables and combine arithmetic operations into shorthand compound statements:
-* **`=` (Standard Assignment):** Assigns the value or evaluation result on the right side directly to the variable on the left side.
-* **`+=` (Add and Assign):** Adds the value on the right to the existing variable value, then stores the updated result back into the variable.
-* **`-=` (Subtract and Assign):** Subtracts the value on the right from the existing variable value, then stores the updated result back into the variable.
-* **`*=` (Multiply and Assign):** Multiplies the existing variable value by the value on the right, then stores the updated result back into the variable.
-* **`/=` (Divide and Assign):** Divides the existing variable value by the value on the right, then stores the updated result back into the variable.
-* **`%=` (Modulo and Assign):** Performs a modulus operation on the variable using the value on the right, then stores the remaining balance back into the variable.
+### 3. Assignment Operators (`AssignmentOperators.cs`)
+Store values or references into variables and combine operations into shorthand compound statements:
+* **Simple & Arithmetic Compound Assignments:**
+  * **`=` (Simple Assignment):** Stores the right-hand value or expression result into the left-hand variable.
+  * **`+=`, `-=`, `*=`, `/=`, `%=`:** Performs addition, subtraction, multiplication, division, or modulus with the right operand and saves the updated result back into the variable.
+* **Bitwise & Shift Compound Assignments:**
+  * **`&=`, `|=`, `^=`:** Performs bitwise AND, OR, or XOR in place and stores the result back into the variable.
+  * **`<<=`, `>>=`, `>>>=`:** Performs left shift, signed right shift, or unsigned right shift (`>>>=`, C# 11+) in place.
+* **Null-Coalescing & Reference Assignments:**
+  * **`??=` (Null-Coalescing Assignment, C# 8.0+):** Assigns the right-hand value **only** if the left-hand variable is currently `null` (skips evaluation when non-null).
+  * **`= ref` (`ref` Assignment, C# 7.3+):** Rebinds a `ref` local variable to point to a different variable's memory location.
 
-### 4. Logical Operators
-Combine or invert boolean conditions for complex business logic evaluations:
-* **`&&` (Logical AND):** Returns `true` only when both conditions evaluate to `true`. Uses **short-circuit evaluation** (if the first condition is `false`, it skips evaluating the second condition entirely).
-* **`||` (Logical OR):** Returns `true` if at least one of the conditions evaluates to `true`. Also features short-circuiting (if the first expression is `true`, it skips evaluating the rest).
-* **`!` (Logical NOT):** Unary operator that inverts a boolean result (`!true` becomes `false`, `!false` becomes `true`).
+### 4. Logical Operators (`LogicalOperators.cs`)
+Combine or invert boolean conditions for decision-making logic:
+* **Conditional (Short-Circuiting) Logical Operators:**
+  * **`&&` (Logical AND):** Returns `true` **only** when both conditions evaluate to `true`. Stops early (short-circuits) if the first condition is `false`.
+  * **`||` (Logical OR):** Returns `true` if **at least one** condition evaluates to `true`. Stops early if the first condition is `true`.
+  * **`!` (Logical NOT):** Unary operator that reverses a boolean value (`!true` becomes `false`, `!false` becomes `true`).
+* **Boolean Logical Operators (Always Evaluate Both Sides):**
+  * **`&` (Boolean AND):** Evaluates both operands and returns `true` only if both are `true`.
+  * **`|` (Boolean OR):** Evaluates both operands and returns `true` if at least one is `true`.
+  * **`^` (Boolean XOR / Exclusive OR):** Returns `true` **only** when the two boolean operands are different (`true ^ false` is `true`; `true ^ true` is `false`).
 
-### 5. Increment (`++`) & Decrement (`--`) Operators
-Increase or decrease the numeric value of an integer variable by 1:
+### 5. Increment (`++`) & Decrement (`--`) Operators (`IncrementDecrementOperators.cs`)
+Increase or decrease the numeric value of a variable by `1`:
 * **Increment (`++`):**
-  * **Post-Increment (`x++`):** Evaluates the current value of `x` inside the enclosing statement first, then increases `x` by 1.
-  * **Pre-Increment (`++x`):** Increases `x` by 1 first, then passes the newly updated value to the enclosing statement.
+  * **Post-Increment (`x++`):** Returns the current value of `x` in the expression first, then increases `x` by `1`.
+  * **Pre-Increment (`++x`):** Increases `x` by `1` first, then returns the newly updated value.
 * **Decrement (`--`):**
-  * **Post-Decrement (`x--`):** Evaluates the current value of `x` inside the enclosing statement first, then decreases `x` by 1.
-  * **Pre-Decrement (`--x`):** Decreases `x` by 1 first, then passes the newly updated value to the enclosing statement.
+  * **Post-Decrement (`x--`):** Returns the current value of `x` in the expression first, then decreases `x` by `1`.
+  * **Pre-Decrement (`--x`):** Decreases `x` by `1` first, then returns the newly updated value.
 
-### 6. Bitwise Operators
-Perform bit-level operations directly on the individual binary bit representations of integer values (`&`, `|`, `^`, `~`, `<<`, `>>`). They execute exceptionally fast at the hardware instruction level and are commonly used for low-level network optimization, cryptography, and parsing binary flag configurations.
+### 6. Bitwise Operators (`BitwiseOperators.cs`)
+Perform bit-level operations directly on the individual binary representations of integer values:
+* **`&` (Bitwise AND):** Sets each bit to `1` only if both corresponding bits are `1`.
+* **`|` (Bitwise OR):** Sets each bit to `1` if at least one corresponding bit is `1`.
+* **`^` (Bitwise XOR):** Sets each bit to `1` only if the corresponding bits differ.
+* **`~` (Bitwise NOT / Complement):** Inverts every bit (`0` becomes `1`, `1` becomes `0`).
+* **`<<`, `>>`, `>>>` (Shift Operators):** Shifts bits left (`<<`), signed right (`>>`), or unsigned right (`>>>`, zero-filling high bits).
 
-### 7. Null-Coalescing Operator (`??`)
-Evaluates a target variable; if it is unassigned or `null`, it passes back a designated fallback default value instead:
+### 7. Null-Coalescing & Null-Conditional Operators (`NullCoalescingOperator.cs`)
+Safely handle `null` values without triggering `NullReferenceException`:
+* **`??` (Null-Coalescing Operator):** Returns the left-hand value if non-null; otherwise returns the right-hand fallback default.
+* **`??=` (Null-Coalescing Assignment):** Assigns a fallback value only when the target variable is `null`.
+* **`?.` and `?[]` (Null-Conditional Member & Element Access):** Safely accesses properties (`user?.Name`) or array/list elements (`items?[0]`), short-circuiting to `null` instead of crashing when the target is `null`:
 ```csharp
 string displayName = username ?? "GuestUser";
+int length = emptyName?.Length ?? 0;
 ```
 
-### 8. Ternary Conditional Operator (`?:`)
-A concise inline shorthand for a standard `if-else` statement that dynamically yields one of two distinct values depending on a boolean condition:
+### 8. Ternary Conditional Operator (`TernaryOperator.cs`)
+* **`?:` (Ternary Operator):** A concise inline shorthand for an `if-else` statement (`condition ? trueValue : falseValue`) that evaluates a boolean condition and returns one of two expressions (supports nesting for multi-branch checks):
 ```csharp
 string status = (score >= 50) ? "Pass" : "Fail";
 ```
----
 
 ## 1.3 Control Flow & Decision Making (`03_ControlFlow`)
 * 📄 **Source Files:**
